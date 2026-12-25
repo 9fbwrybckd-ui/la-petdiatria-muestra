@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>La Petdiatría, veterinaria, spa y PetMóvil en Santa Cruz</title>
+<meta name="description" content="Veterinaria, laboratorio, spa y petshop en el 3er anillo interno. Y La PetMóvil: baño, peluquería y vacunas en la puerta de tu casa. Pedí tu turno por WhatsApp.">
+<meta name="theme-color" content="#1b555c">
+<link rel="icon" href="img/frances.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1b555c;--ladrillo:#b0481a;--miel:#efc06f;--papel:#fff6e6;--tinta:#17292c;--m:clamp(20px,4.5vw,72px);--nav:54px;--sale:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;background:var(--papel);color:var(--tinta);overflow-x:clip}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+h1,h2,h3{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(46px,7.4vw,118px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;background:var(--ladrillo);color:#fff;font-weight:700;text-decoration:none;border-radius:999px;transition:transform .16s var(--sale),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.claro{background:var(--papel);color:var(--tinta)}
+@media(hover:hover){.btn:hover{background:#8c3611}.btn.claro:hover{background:#fff}.saltos a:hover{border-bottom-color:#ffffff80}}
+
+/* portada: la perrita viene corriendo */
+.portada{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#a9a39b}
+.portada video{position:absolute;inset:0;object-position:50% 100%}
+.hola{position:relative;display:grid;justify-items:center;gap:clamp(12px,2svh,20px);padding:max(22px,3svh) var(--m) 0;text-align:center}
+.hola h1{font-size:clamp(50px,15.5vw,82px);max-width:9ch}
+.hola p{max-width:31ch;font-size:clamp(17px,2.2svh,20px);line-height:1.35;font-weight:700}
+.portada::before{content:"";position:absolute;z-index:1;inset:0 0 38%;background:linear-gradient(#fff6e6e6 55%,#fff6e600)}
+.hola{z-index:2}
+@media(min-width:800px) and (min-aspect-ratio:1/1){.portada video{object-position:50% 90%}.portada::before{inset:0 0 0 48%;background:linear-gradient(270deg,#fff6e6f0 55%,#fff6e600)}
+.hola{justify-items:start;text-align:left;align-content:center;height:100%;width:44%;margin-left:56%;padding:0 var(--m) 0 0}.hola h1{font-size:clamp(44px,min(7vw,19svh),130px)}}
+@media(max-height:480px){.portada{min-height:0}.portada video{object-position:50% 80%!important}.hola p{display:none}}
+.pausa{position:absolute;z-index:4;right:var(--m);bottom:20px;width:48px;height:48px;border-radius:50%;background:#17292cd9;color:#fff;display:grid;place-items:center}
+.pausa svg{width:18px;height:18px;fill:currentColor}
+.pausa .ir,.quieta .pausa .pa{display:none}.quieta .pausa .ir{display:block}
+
+.saltos{position:sticky;z-index:10;top:0;display:flex;justify-content:center;gap:clamp(0px,3vw,44px);background:var(--teal);color:#fff;padding:env(safe-area-inset-top) 6px 0}
+.saltos a{display:grid;place-items:center;min-height:54px;padding:0 clamp(9px,3.2vw,18px);text-decoration:none;font-weight:700;font-size:clamp(15px,4.2vw,17px);border-block:4px solid transparent;transition:border-color .2s}
+.saltos a[aria-current]{border-bottom-color:var(--miel)}
+main section{scroll-margin-top:calc(var(--nav) + env(safe-area-inset-top))}
+
+/* la ruta: el camion maneja con el scroll */
+.ruta{background:var(--miel)}
+.calle{position:relative}
+.parada{padding:56px var(--m) 0;text-align:center}
+.parada p{max-width:34ch;margin:14px auto 0;font-size:clamp(17px,1.5vw,22px)}
+.parada .btn{margin-top:18px}
+.parada>img{width:auto;height:min(52vw,360px);margin:20px auto 0;object-fit:contain}
+.camion{position:relative;width:min(92vw,900px);margin:30px auto 0;aspect-ratio:927/507}
+.camion>img{object-fit:contain}
+.rueda{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scaleX(var(--e))}
+.rueda img{border-radius:50%}
+.r1{left:9.28%;top:79.7%;width:8.4%;--e:.87}.r2{left:68.6%;top:86.2%;width:9.7%;--e:.955}
+.asfalto{height:44px;background:#2c3d40}
+.anda{height:calc(var(--n)*85svh + 15svh)}
+.anda .calle{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden;--w:min(94vw,76svh);--c:50%;transition:background-color .6s}
+.anda .parada{position:absolute;inset:0;padding:clamp(20px,4svh,44px) var(--m) 0;will-change:transform}
+.anda .parada h2,.anda .parada h3{font-size:clamp(44px,min(13.5vw,8.4svh),90px)}
+.anda .parada p{margin-top:10px;font-size:clamp(17px,2.1svh,21px);line-height:1.35}
+.anda .parada>img{position:absolute;margin:0;left:calc(var(--c) + var(--w)*.13);bottom:calc(5svh + var(--w)*.45);height:min(40svh,96vw);transform:translateX(-50%)}
+.anda .parada .btn{margin-top:14px}
+.anda .camion{position:absolute;z-index:3;margin:0;width:var(--w);left:var(--c);bottom:5svh;transform:translateX(-50%)}
+.anda .asfalto{position:absolute;z-index:2;inset:auto 0 0;height:11svh;background:#2c3d40}
+.anda .asfalto::after{content:"";position:absolute;left:-200vw;right:-200vw;top:72%;height:5px;background:repeating-linear-gradient(90deg,#fff6e6 0 60px,#0000 60px 130px);transform:translateX(var(--x,0))}
+@media(min-aspect-ratio:1/1){.anda .calle{--w:min(50vw,90svh);--c:69%}.anda .parada{text-align:left;display:grid;align-content:start;justify-items:start;padding-top:5svh}.anda .parada>:not(img){max-width:38vw}.anda .parada h2,.anda .parada h3{font-size:clamp(28px,min(6.2vw,10.4svh),112px)}.anda .parada p{margin-inline:0}.anda .parada>img,.anda .parada:nth-child(6)>img{height:min(42svh,34vw)}}
+@media(max-height:480px){.anda .parada h2,.anda .parada h3{font-size:30px}.anda .parada p{font-size:16px;margin-top:4px}.anda .parada .btn{min-height:44px;margin-top:8px;padding:8px 22px}}
+
+.muro{display:none}
+.anda .muro{display:block;position:absolute;z-index:1;inset:auto 0 0;height:calc(5svh + var(--w)*.475);background:#2b7a81;border-top:10px solid #fff6e6}
+.anda .parada:nth-child(6)>img{height:min(33svh,96vw)}
+
+/* un dia en la petmovil */
+.dia{position:relative;background:var(--teal);color:#fff;display:grid}
+.dia figure{position:relative;height:min(150vw,82svh)}
+.dia>div{padding:clamp(40px,7vw,110px) var(--m);display:grid;gap:20px;align-content:center;justify-items:start}
+.dia p{max-width:40ch;font-size:clamp(18px,1.5vw,22px)}
+@media(min-width:900px){.dia{grid-template-columns:1fr 1.3fr}.dia figure{height:calc(100svh - var(--nav))}}
+
+/* spa: palabras gigantes sobre el video */
+.spa{position:relative;background:#17292c;color:#fff}
+.spa figure{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden}
+.spa figure::after{content:"";position:absolute;inset:0;background:#17292c9c}
+.spa .encima{position:relative;margin-top:calc(-100svh + var(--nav));padding:22svh var(--m) 24svh;pointer-events:none}
+.spa .btn{pointer-events:auto}
+.spa ul{list-style:none;padding:0;margin:14svh 0;display:grid;gap:clamp(24px,5svh,52px)}
+.spa li{font:400 clamp(38px,12.6vw,120px)/.95 Caprasimo,"Cooper Black",Georgia,serif;letter-spacing:-.015em;opacity:.5;transition:opacity .35s}
+.spa li.on,.quieta .spa li{opacity:1}
+.spa p{font-size:20px;max-width:32ch;margin:16px 0 0}
+@media(min-width:900px){.spa{display:grid;grid-template-columns:1fr 1.25fr}.spa .encima{margin:0}.spa figure::after{background:none}.spa li{font-size:clamp(46px,6.6vw,120px)}}
+
+/* clinica */
+.clinica{background:var(--papel);display:grid}
+.clinica figure{position:relative;height:min(120vw,70svh)}
+.clinica>div{padding:clamp(44px,6vw,96px) var(--m)}
+.clinica h2{color:var(--teal);margin-bottom:26px}
+.serv{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:18px 0;border-top:2px solid #17292c26}
+.serv h3{font-size:clamp(27px,2.7vw,40px)}
+.serv p{grid-column:1;max-width:44ch}
+.serv .btn{grid-column:2;grid-row:1/3;min-height:48px;padding:8px 20px}
+.nota{padding-top:20px;border-top:2px solid #17292c26}
+@media(min-width:900px){.clinica{grid-template-columns:1.3fr 1fr}.clinica figure{order:2;position:sticky;top:var(--nav);height:calc(100svh - var(--nav))}}
+
+/* familia */
+.fam{background:var(--miel)}
+.fam h2{padding:clamp(48px,7vw,110px) var(--m) clamp(28px,4vw,60px);max-width:14ch}
+.fam div{display:grid;grid-template-columns:1fr 1fr}
+.fam div img{aspect-ratio:1}
+@media(min-width:900px){.fam div{grid-template-columns:repeat(4,1fr)}}
+
+/* turno */
+.turno{background:var(--teal);color:#fff;padding:clamp(48px,6vw,96px) var(--m);display:grid;gap:34px}
+.turno h2{overflow-wrap:anywhere}
+.turno .lado p{max-width:34ch;margin-top:16px}
+form{background:var(--papel);color:var(--tinta);border-radius:18px;padding:clamp(22px,3vw,44px) clamp(18px,3vw,44px);display:grid;gap:24px;max-width:760px;width:100%}
+@media(min-width:900px){.turno{grid-template-columns:1fr 1.15fr;gap:5vw}.turno .lado{position:sticky;top:calc(var(--nav) + 40px);align-self:start}}
+fieldset{border:0;padding:0;min-width:0}
+legend,label.t{font-weight:700;margin-bottom:8px;padding:0;display:block}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops label{position:relative;display:flex}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ops span{padding:10px 18px;min-height:48px;display:flex;align-items:center;border:2px solid #17292c8c;border-radius:999px}
+.ops input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.ops input:focus-visible+span{outline:3px solid var(--ladrillo);outline-offset:2px}
+.ops input:disabled+span{opacity:.55;border-style:dashed}
+input[type=text],input[type=date],textarea{width:100%;min-height:52px;padding:11px 16px;background:#fff;border:2px solid #17292c8c;border-radius:12px;font-size:17px;-webkit-appearance:none;appearance:none}
+.err{color:#a11b0b;font-weight:700;margin-top:6px}.err:empty,.ayuda:empty{display:none}
+.ayuda{margin-top:8px;font-size:16px}
+[aria-invalid=true]{border-color:#a11b0b!important}
+[hidden]{display:none!important}
+
+/* local */
+.local{background:var(--papel);padding:clamp(48px,6vw,96px) var(--m) clamp(60px,7vw,110px);display:grid;gap:24px}
+.local .logo{width:min(70vw,340px);height:auto}
+.local h2{color:var(--teal);font-size:clamp(40px,5.6vw,88px);max-width:16ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.tel{font-size:19px;display:grid;gap:4px}
+.tel a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <video data-v="corre" poster="img/corre.webp" muted loop playsinline aria-label="Una perrita blanca corre por la entrada de La Petdiatría hacia la cámara"></video>
+  <div class="hola"><h1>Acá vienen corriendo</h1><p>La Petdiatría: veterinaria, spa y petshop en Santa Cruz.</p><a class="btn" href="#turno">Pedir turno</a></div>
+  <button class="pausa"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button>
+</header>
+<nav class="saltos" aria-label="Partes de la página"><a href="#petmovil">PetMóvil</a><a href="#spa">Spa</a><a href="#clinica">Clínica</a><a href="#turno">Turno</a></nav>
+<main>
+<section class="ruta" id="petmovil" aria-label="La PetMóvil"><div class="calle">
+  <div class="parada" data-f="#efc06f"><h2>Y si no pueden venir, va La PetMóvil</h2><img src="img/negro.webp" alt="Un perro negro sonriente después del baño" width="463" height="691"></div>
+  <div class="parada" data-f="#a9d8d4"><h3>Baño y peluquería</h3><p>En la puerta de tu casa, con agua, secador y mesa propia.</p><img src="img/frances.webp" alt="Bulldog francés con el pañuelo de La Petdiatría" width="484" height="760"></div>
+  <div class="parada" data-f="#f7cfb2"><h3>Spa y estética</h3><p>Sin salir de casa, sin estrés.</p><img src="img/malamute.webp" alt="Malamute peinado, con un moño verde" width="672" height="900"></div>
+  <div class="parada" data-f="#bcd8ee"><h3>Vacunas</h3><p>Ponelo al día sin subirlo al auto.</p><img src="img/beagle.webp" alt="Beagle con un pañuelo de huellitas" width="608" height="760"></div>
+  <div class="parada" data-f="#f6dc8d"><h3>Desparasitación</h3><p>También en tu casa, sin sala de espera.</p><img src="img/salchicha.webp" alt="Perro salchicha con un moño a cuadros" width="519" height="717"></div>
+  <div class="parada" data-f="#efc06f"><h3>Llegamos hasta tu puerta</h3><a class="btn" href="#turno" data-donde="casa">Pedir La PetMóvil</a><img src="img/caniche.webp" alt="Caniche blanco recién cortado" width="623" height="1100"></div>
+  <div class="muro"></div>
+  <div class="camion"><img src="img/camion.webp" alt="El camión naranja de La PetMóvil" width="1390" height="760"><span class="rueda r1"><img src="img/rueda-a.webp" alt=""></span><span class="rueda r2"><img src="img/rueda-b.webp" alt=""></span></div>
+  <div class="asfalto"></div>
+</div></section>
+<section class="dia">
+  <figure><video data-v="movil" poster="img/movil.webp" muted loop playsinline aria-label="Un día en La PetMóvil: perros en la bañera del camión"></video><button class="pausa"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button></figure>
+  <div><h2>La bañera viaja adentro</h2><p>Tu mascota sale de tu casa, se baña en el camión y vuelve seca. Vos no tenés que llevarla a ningún lado.</p><a class="btn claro" href="#turno" data-donde="casa">Quiero que vengan</a></div>
+</section>
+<section class="spa" id="spa">
+  <figure><video data-v="spa" poster="img/spa.webp" muted loop playsinline aria-label="Un cocker en el spa: cepillado, baño, toalla y secado"></video><button class="pausa"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button></figure>
+  <div class="encima"><h2>Día de spa</h2><p>Entra despeinado y sale para la foto.</p>
+  <ul><li>Baños aromáticos</li><li>Baños medicados</li><li>Deslanado</li><li>Hidratación de manto</li><li>Recuperación de manto</li><li>Corte higiénico</li><li>Corte de uñas</li></ul>
+  <a class="btn claro" href="#turno" data-s="bano" data-donde="local">Reservar su día de spa</a></div>
+</section>
+<section class="clinica" id="clinica">
+  <figure><video data-v="lab" poster="img/lab.webp" muted loop playsinline aria-label="El laboratorio de La Petdiatría por dentro"></video><button class="pausa"><svg class="pa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1h4v16H3zM11 1h4v16h-4z"/></svg><svg class="ir" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1l13 8-13 8z"/></svg></button></figure>
+  <div><h2>El laboratorio está acá mismo</h2>
+    <article class="serv"><h3>Consulta médica</h3><p>Con cita previa.</p><a class="btn" href="#turno" data-s="consulta" aria-label="Pedir consulta médica">Pedir</a></article>
+    <article class="serv"><h3>Laboratorio y análisis</h3><p>La muestra se toma y se mira en la misma veterinaria.</p><a class="btn" href="#turno" data-s="lab" aria-label="Pedir laboratorio y análisis">Pedir</a></article>
+    <article class="serv"><h3>Vacunas</h3><p>Según el calendario de tu mascota.</p><a class="btn" href="#turno" data-s="vacunas" aria-label="Pedir vacunas">Pedir</a></article>
+    <article class="serv"><h3>Certificado de viaje</h3><p>Para viajes nacionales e internacionales.</p><a class="btn" href="#turno" data-s="viaje" aria-label="Pedir certificado de viaje">Pedir</a></article>
+    <p class="nota">También hay farmacia veterinaria y petshop en el local.</p>
+  </div>
+</section>
+<section class="fam"><h2>No son mascotas, son familia</h2><div><img src="img/f-girasol.webp" alt="Pomerania blanco con una flor amarilla" width="1100" height="1100" loading="lazy"><img src="img/f-dorado.webp" alt="Golden con un cuello verde" width="1080" height="1080" loading="lazy"><img src="img/f-pared.webp" alt="Pomerania frente a la pared de La Petdiatría" width="1080" height="1080" loading="lazy"><img src="img/f-malamute.webp" alt="Malamute con un moño verde" width="1100" height="1100" loading="lazy"></div></section>
+<section class="turno" id="turno">
+  <div class="lado"><h2 id="tt">Turno para tu mascota</h2><p>Llená esto y se abre WhatsApp con el pedido escrito. Ahí te confirman la hora y el precio.</p></div>
+  <form id="f" novalidate aria-labelledby="tt">
+    <div><label class="t" for="mascota">¿Cómo se llama?</label><input type="text" id="mascota" name="mascota" maxlength="30" autocomplete="off" aria-describedby="e-mascota"><p class="err" id="e-mascota" role="alert"></p></div>
+    <fieldset><legend>Es</legend><div class="ops"><label><input type="radio" name="tipo" value="perro chico" checked><span>Perro chico</span></label><label><input type="radio" name="tipo" value="perro mediano"><span>Perro mediano</span></label><label><input type="radio" name="tipo" value="perro grande"><span>Perro grande</span></label><label><input type="radio" name="tipo" value="gato"><span>Gato</span></label></div></fieldset>
+    <fieldset id="cs" aria-describedby="e-s"><legend>¿Qué necesita? Podés marcar varios</legend><div class="ops" id="ss"></div><p class="err" id="e-s" role="alert"></p></fieldset>
+    <fieldset><legend>¿Dónde?</legend><div class="ops"><label><input type="radio" name="donde" value="local" checked><span>En la veterinaria</span></label><label><input type="radio" name="donde" value="casa" aria-describedby="ay"><span>PetMóvil en mi casa</span></label></div><p class="ayuda" id="ay" role="status"></p></fieldset>
+    <div id="cd" hidden><label class="t" for="dir">Tu dirección</label><input type="text" id="dir" name="dir" maxlength="160" autocomplete="street-address" aria-describedby="e-dir"><p class="err" id="e-dir" role="alert"></p></div>
+    <div><label class="t" for="dia">¿Qué día te queda bien? (opcional)</label><input type="date" id="dia" name="dia"></div>
+    <fieldset><legend>¿En qué momento?</legend><div class="ops"><label><input type="radio" name="hora" value="a cualquier hora" checked><span>Me da igual</span></label><label><input type="radio" name="hora" value="por la mañana"><span>Mañana</span></label><label><input type="radio" name="hora" value="por la tarde"><span>Tarde</span></label></div></fieldset>
+    <div><label class="t" for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" maxlength="60" autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre" role="alert"></p></div>
+    <div><label class="t" for="nota">Algo que deban saber (opcional)</label><textarea id="nota" name="nota" rows="2" maxlength="300"></textarea></div>
+    <button class="btn" type="submit">Mandar por WhatsApp</button>
+  </form>
+</section>
+<section class="local" id="local">
+  <img class="logo" src="img/logo.webp" alt="La Petdiatría" width="685" height="303">
+  <h2>Tercer anillo interno, casi canal Isuto</h2>
+  <p>Av. Noel Kempff Mercado, entre canal Isuto y Radial 26. Se atiende con cita previa.</p>
+  <div class="btns"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=La+Petdiatr%C3%ADa+veterinaria+Santa+Cruz+de+la+Sierra" target="_blank" rel="noopener">Cómo llegar</a></div>
+  <div class="tel"><span>Spa, PetMóvil y vacunas: <a href="tel:+59169019795">690 19 795</a></span><span>Consultas y laboratorio: <a href="tel:+59175388778">753 88 778</a></span></div>
+</section>
+</main>
+<noscript><p style="padding:24px">Para pedir turno escribinos por WhatsApp al 69019795.</p></noscript>
+<script>
+const V={corre:'img/corre.mp4',movil:'img/movil.mp4',spa:'img/spa.mp4',lab:'img/lab.mp4'};
+// casa: lo que ofrece La PetMóvil. wa: numero que atiende cada cosa segun sus publicaciones
+const S={bano:{n:'Baño y peluquería',casa:1},vacunas:{n:'Vacunas',casa:1},despa:{n:'Desparasitación',casa:1},consulta:{n:'Consulta médica'},lab:{n:'Laboratorio'},viaje:{n:'Certificado de viaje'}};
+const SPA='59169019795',CLI='59175388778';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// la ruta
+const ruta=$('.ruta'),calle=$('.calle'),ps=$$('.parada'),rd=$$('.rueda img');
+if(!quieto){ruta.classList.add('anda');ruta.style.setProperty('--n',ps.length);
+const N=ps.length-1;let ult=-1,pide=0;
+const maneja=()=>{pide=0;const alto=ruta.offsetHeight-calle.offsetHeight,t=Math.min(1,Math.max(0,(54-ruta.getBoundingClientRect().top)/alto))*(N+.5),i=Math.min(N,Math.floor(t)),r=Math.min(1,Math.max(0,(t-i-.4)/.6)),x=Math.min(N,i+(i<N?r*r*(3-2*r):0)),w=calle.offsetWidth;
+ps.forEach((p,k)=>{const d=x-k;p.style.transform=`translate3d(${d*w}px,0,0)`;p.style.visibility=Math.abs(d)<1?'visible':'hidden'});
+calle.style.setProperty('--x',(x*w)%130+'px');const g=-x*w/($('.camion').offsetWidth*.074)*57.3;rd.forEach(e=>e.style.transform=`rotate(${g}deg)`);
+const c=Math.round(x);if(c!=ult){ult=c;calle.style.backgroundColor=ps[c].dataset.f}};
+addEventListener('scroll',()=>{pide=pide||requestAnimationFrame(maneja)},{passive:true});// el perro nunca tapa el texto: ocupa lo que queda entre el texto y el muro
+const mide=()=>{const al=calle.offsetWidth>=calle.offsetHeight+54;ps.forEach(p=>{const t=[...p.children].filter(e=>e.tagName!='IMG').pop();p.querySelector('img').style.maxHeight=al?'':$('.muro').offsetTop-t.offsetTop-t.offsetHeight+4+'px'});maneja()};
+addEventListener('resize',mide);mide();document.fonts?.ready.then(mide);
+// con teclado, el boton de la ultima parada se trae a la vista
+ps[N].addEventListener('focusin',()=>{if(ps[N].style.visibility=='visible')return;scrollTo(0,ruta.offsetTop+ruta.offsetHeight-innerHeight)})}
+
+// videos: solo corren cuando se ven
+let parado=quieto;const vis=new Set();
+const mover=v=>{if(!parado&&vis.has(v)){if(!v.src)v.src=V[v.dataset.v];v.play().catch(()=>{})}else v.pause()};
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?vis.add(e.target):vis.delete(e.target);mover(e.target)}),{rootMargin:'200px'});
+const marca=()=>{document.body.classList.toggle('quieta',parado);$$('.pausa').forEach(b=>b.setAttribute('aria-label',parado?'Reproducir los videos':'Pausar los videos'))};
+$$('.pausa').forEach(b=>b.onclick=()=>{parado=!parado;marca();$$('video').forEach(mover)});marca();$$('video').forEach(v=>ojo.observe(v));
+const pal=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-28% 0px -28% 0px'});$$('.spa li').forEach(l=>pal.observe(l));
+const ls=$$('.saltos a'),cu=new IntersectionObserver(es=>es.forEach(e=>{const l=ls.find(l=>l.hash=='#'+e.target.id);e.isIntersecting?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54% 0px'});ls.forEach(l=>cu.observe($(l.hash)));
+
+// turno
+const f=$('#f');
+$('#ss').innerHTML=Object.entries(S).map(([k,s])=>`<label><input type="checkbox" name="s" value="${k}"><span>${s.n}</span></label>`).join('');
+const hoy=new Date();f.dia.min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const sel=()=>[...f.s].filter(c=>c.checked).map(c=>c.value);
+const falta=(id,c,t)=>{$('#e-'+id).textContent=t;t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');return t?c:null};
+const T=['mascota','dir','dia','nombre','nota'],R=['tipo','donde','hora'];
+const pinta=()=>{const casa=[...f.donde].find(r=>r.value=='casa'),no=sel().filter(k=>!S[k].casa);casa.disabled=no.length>0;
+if(no.length&&casa.checked)[...f.donde][0].checked=true;
+$('#ay').textContent=no.length?`${no.map(k=>S[k].n).join(' y ')}: se hace en la veterinaria.`:'';
+$('#cd').hidden=f.donde.value!='casa';$('#tt').textContent=`Turno para ${f.mascota.value.trim()||'tu mascota'}`;
+if(f.mascota.value.trim())falta('mascota',f.mascota,'');if(f.nombre.value.trim())falta('nombre',f.nombre,'');if(sel().length)falta('s',$('#cs'),'');if(f.dir.value.trim()||f.donde.value!='casa')falta('dir',f.dir,'');
+const d={s:sel()};[...T,...R].forEach(k=>d[k]=f[k].value);try{sessionStorage.petdiatria=JSON.stringify(d)}catch{}};
+try{const d=JSON.parse(sessionStorage.petdiatria);[...T,...R].forEach(k=>f[k].value=d[k]);[...f.s].forEach(c=>c.checked=d.s.includes(c.value));if(f.dia.value<f.dia.min)f.dia.value=''}catch{}
+f.oninput=pinta;pinta();
+$$('[data-s],[data-donde]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.s;if(k)[...f.s].find(c=>c.value==k).checked=true;if(a.dataset.donde){if(a.dataset.donde=='casa')[...f.s].forEach(c=>{if(!S[c.value].casa)c.checked=false});f.donde.value=a.dataset.donde}pinta()}));
+function mensaje(){const v=k=>f[k].value.trim(),dia=v('dia')?new Date(v('dia')+'T12:00').toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
+return ['Hola La Petdiatría, quiero pedir un turno.','',`Para: ${v('mascota')} (${v('tipo')})`,`Necesita: ${sel().map(k=>S[k].n).join(', ')}`,v('donde')=='casa'?`Con La PetMóvil, en: ${v('dir')}`:'En la veterinaria',`Cuándo: ${dia?dia+', ':''}${v('hora')}`,...(v('nota')?[`Nota: ${v('nota')}`]:[]),`Mi nombre: ${v('nombre')}`,'','¿Me confirman la hora y el precio?'].join('\n')}
+// cualquier cosa medica va al numero de consultas; lo demas al de spa y PetMovil
+const numero=()=>sel().some(k=>!S[k].casa)?CLI:SPA;
+f.onsubmit=e=>{e.preventDefault();const m=[!f.mascota.value.trim()&&falta('mascota',f.mascota,'Escribí el nombre de tu mascota.'),!sel().length&&falta('s',$('#cs'),'Marcá al menos una opción.')&&f.s[0],f.donde.value=='casa'&&!f.dir.value.trim()&&falta('dir',f.dir,'Escribí la dirección para La PetMóvil.'),!f.nombre.value.trim()&&falta('nombre',f.nombre,'Escribí tu nombre.')].find(Boolean);if(m){m.focus();return}window.open(`https://wa.me/${numero()}?text=${encodeURIComponent(mensaje())}`,'_blank','noopener')};
+</script>
+</body>
+</html>
