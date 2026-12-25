@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Sansita:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{--noche:#0e2529;--miel:#f4bd62;--coral:#a8431a;--teal:#1b555c;--ladrillo:#a8431a;--papel:#fff5e4;--tinta:#0e2529;--t:Sansita,"Trebuchet MS",sans-serif;--m:clamp(20px,5vw,76px);--sale:cubic-bezier(.2,.8,.2,1)}
+:root{--naranja:#f0803f;--lila:#cdb0ee;--celeste:#9ad6df;--sol:#f7b944;--noche:#0e2529;--miel:#f4bd62;--coral:#a8431a;--teal:#1b555c;--ladrillo:#a8431a;--papel:#fff5e4;--tinta:#0e2529;--t:Sansita,"Trebuchet MS",sans-serif;--m:clamp(20px,5vw,76px);--sale:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{font:500 17px/1.5 Figtree,"Helvetica Neue",Arial,sans-serif;background:var(--noche);color:var(--papel);overflow-x:clip}
@@ -45,7 +45,7 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .pausa{display:block;min-height:44px;margin-top:6px;padding:0;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* la pelicula */
-#spa{position:relative;height:640vh}
+#spa{position:relative;height:470vh}
 .fijo{position:sticky;top:0;height:100svh;overflow:hidden}
 .capa{position:absolute;inset:0;opacity:0;transition:opacity .4s}
 .capa.on{opacity:1}
@@ -59,34 +59,74 @@ h1 span:nth-child(2) i{animation-delay:.1s}h1 span:nth-child(3) i{animation-dela
 .paso:last-child h3{font-size:clamp(52px,14vw,128px)}
 .paso p{max-width:32ch;font-size:19px;line-height:1.4;margin-top:14px;min-height:2.8em}
 .paso .btn{margin-top:18px}
+@media(max-aspect-ratio:1/1){.paso:nth-child(even){align-self:start}.pasos{top:150px}.paso:nth-child(even) p{min-height:0}.capa:nth-child(even)::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e2529e6 14%,#0e252900 56%)}}
 .avance{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:28px;display:flex;gap:6px}
 .avance i{flex:1;height:4px;background:#fff5e44d;border-radius:2px;overflow:hidden}
 .avance i::before{content:"";display:block;height:100%;background:var(--miel);transform:scaleX(var(--p,0));transform-origin:left}
 
-/* servicios */
-.serv{padding:clamp(72px,9vw,140px) var(--m)}
-.serv>p{margin:16px 0 30px;font-size:19px;max-width:40ch}
-.vitrina{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:minmax(300px,80vw)}
-.pieza{position:relative;overflow:hidden;border-radius:14px;display:grid;align-items:end;background:#17363b}
-.pieza.g{grid-column:span 2}
-.pieza video{position:absolute;inset:0;transition:transform .8s var(--sale)}
-.pieza::after{content:"";position:absolute;inset:0;background:linear-gradient(#0e252900 25%,#0e2529d9 62%,#0e2529);pointer-events:none}
-.pieza .p{position:relative;z-index:1;padding:14px}
-.pieza h3{font-size:clamp(25px,6.6vw,34px);overflow-wrap:break-word;hyphens:manual}
-.pieza.g h3{font-size:clamp(42px,5vw,72px)}
-.pieza p{font-size:16px;line-height:1.35;margin:8px 0 12px}
-.add{min-height:46px;padding:8px 20px;border-radius:10px;background:var(--papel);color:var(--tinta);font-weight:700;transition:background .2s,transform .2s}
-.add:active{transform:scale(.95)}.add[aria-pressed=true]{background:var(--miel)}
-.tambien{margin-top:22px}
-@media(hover:hover){.pieza:hover video:not([data-v=viaje]){transform:scale(1.04)}}
 
+/* portada: el nombre de la mascota */
+.nom{display:flex;gap:8px;max-width:460px}.nom input{flex:1;min-width:0;border:0;color:var(--tinta)}.nom .btn{padding:12px 20px;flex:none}
+.txt label{display:block;font-weight:700;margin:18px 0 8px}
+.txt .nom+.pausa{margin-top:10px}
+#inicio .txt p{margin:14px 0 0}
+section{position:relative}
+.bl h2,.bl p{position:relative}.bl p{font-size:19px;max-width:32ch;line-height:1.4}
+.bl{color:var(--tinta);padding:clamp(56px,8vw,120px) var(--m)}
+.bl .btn,.bl .add{background:var(--tinta);color:#fff}.bl .btn:hover{background:var(--teal)}
+/* espuma: el corte entre el bano y lo que sigue */
+.espuma{position:absolute;left:0;right:0;top:-34px;height:36px;z-index:3;background:radial-gradient(circle at 50% 100%,var(--c) 33px,#0000 34px) 0 0/58px 36px repeat-x,radial-gradient(circle at 50% 110%,var(--c) 22px,#0000 23px) 29px 0/58px 36px repeat-x}
+/* petmovil */
+#petmovil{background:var(--naranja);--c:var(--naranja);display:grid;gap:22px}
+#petmovil h2{font-size:clamp(58px,16.5vw,150px)}
+.dos{position:relative;height:min(116vw,620px)}
+.dos div{position:absolute;overflow:hidden;border-radius:18px}
+.dos div:first-child{left:0;top:0;width:72%;height:86%}.dos div:last-child{right:0;bottom:0;width:47%;height:52%;border:8px solid var(--naranja);border-radius:26px}
+.dos img{animation:zoom 9s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.12)}}
+/* carnet */
+#carnet{background:var(--sol);--c:var(--sol);display:grid;gap:22px;min-height:100svh;align-content:center}
+#carnet h2{font-size:clamp(50px,13.6vw,120px);overflow-wrap:anywhere}
+.libreta{background:var(--papel);border-radius:18px;overflow:hidden;box-shadow:0 14px 0 #0e25291f;max-width:620px;width:100%;rotate:-1deg}
+.libreta .cab{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;font-weight:700}.cab img{width:86px;height:auto;filter:brightness(0) invert(1)}
+.ficha{display:grid;grid-template-columns:38% 1fr;gap:14px;padding:16px}
+.foto{aspect-ratio:3/4;border-radius:200px 200px 10px 10px;overflow:hidden;background:var(--celeste);display:grid;place-items:center}
+.foto>*{animation:entra .5s var(--sale)}@keyframes entra{from{transform:translateY(40%) rotate(8deg);opacity:0}}
+.foto svg{width:62%;fill:var(--teal);height:auto}
+.ficha .ops{gap:6px}.ficha .ops span{min-height:44px;padding:8px 12px;font-size:16px}
+.ficha label.t{margin-bottom:4px;font-size:15px}.ficha input[type=text]{min-height:48px;padding:8px 12px}
+.ficha .cam{display:grid;gap:12px;align-content:start;min-width:0}
+.sellos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 16px 18px;border:0}
+.sellos legend{padding:0 0 8px;font-weight:700}
+.sellos label{position:relative;display:grid;place-items:center;text-align:center;min-height:92px;border:2px dashed #17292c8c;border-radius:14px;font-size:15px;line-height:1.15;font-weight:700;padding:8px 4px}
+.sellos input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sellos svg{position:absolute;inset:0;margin:auto;width:78px;height:78px;fill:var(--k);opacity:0;transform:scale(.4) rotate(30deg);pointer-events:none}
+.sellos span{position:relative;pointer-events:none}
+.sellos input:checked~svg{opacity:.95;transform:rotate(-12deg);transition:transform .28s cubic-bezier(.3,1.6,.5,1),opacity .1s}
+.sellos label:has(:checked){border-style:solid;border-color:var(--tinta);background:#fff}
+.sellos input:focus-visible~span{outline:3px solid var(--ladrillo);outline-offset:4px}
+.libreta .err{padding:0 16px 14px;margin:0}.ficha .err{padding:0}
+/* clinica: cada cosa con su forma */
+#consulta{background:var(--papel);padding-bottom:0;display:grid;gap:18px;overflow:hidden}
+#consulta .arco{height:min(118vw,72svh);border-radius:50vw 50vw 0 0;overflow:hidden;margin:6px auto 0;width:min(100%,540px)}
+#consulta h2{font-size:clamp(62px,18vw,170px)}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.add{min-height:50px;padding:10px 26px;border-radius:10px;font-weight:700;transition:transform .2s}.add:active{transform:scale(.95)}.bl .add[aria-pressed=true]{background:var(--papel);color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+#lab{background:var(--lila);min-height:100svh;display:grid;gap:20px;align-content:center;overflow:hidden}
+#lab h2{font-size:clamp(56px,16vw,150px)}
+.lente{width:min(92vw,66svh,560px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:12px solid var(--tinta);justify-self:end;margin-right:calc(var(--m)*-2.2)}
+#vac{background:var(--teal);color:var(--papel);padding:0;display:grid;grid-template-columns:44% 1fr;min-height:78svh;overflow:hidden}
+#vac .v{position:relative;min-height:0}#vac .v video{position:absolute;inset:0}
+#vac .d{padding:44px 18px;display:grid;gap:30px;align-content:center}
+#vac h3{font-size:clamp(33px,9.4vw,84px)}#vac p{font-size:17px;margin:10px 0 14px}#vac .add{background:var(--papel);color:var(--tinta)}#vac .add[aria-pressed=true]{background:var(--miel);box-shadow:none}
+#viaje{min-height:100svh;overflow:hidden;color:var(--papel);display:grid;align-content:start;gap:14px;padding:92px var(--m) 30px;isolation:isolate}
+#viaje .cine{z-index:-1;overflow:hidden}#viaje .cine::after{background:linear-gradient(#0e2529e6,#0e252999 38%,#0e252900 62%)}#viaje video{transform:scale(1.45);transform-origin:50% 100%}
+#viaje h2{font-size:clamp(56px,16vw,150px)}#viaje .add{background:var(--papel);color:var(--tinta)}#viaje .add[aria-pressed=true]{background:var(--miel);box-shadow:none}
 /* familia */
-.familia .cine video,[data-v=viaje]{transform:scale(1.45);transform-origin:50% 100%}
-.familia .txt h2{font-size:clamp(50px,13vw,140px)}
-.familia h2 b{display:block;font-weight:800;color:var(--miel)}
-
+#familia{background:var(--coral);color:var(--papel);padding:72px 0 64px;overflow:hidden}
+#familia h2{padding:0 var(--m) 26px;font-size:clamp(54px,14vw,150px)}#familia b{display:block;color:#ffd48c}
+.cinta{display:flex;gap:12px;width:max-content;animation:corre 34s linear infinite}@keyframes corre{to{transform:translateX(-50%)}}
+.cinta img{width:min(62vw,300px);height:min(80vw,390px);border-radius:200px 200px 14px 14px}
 /* turno */
-.turno{background:var(--miel);color:var(--tinta);padding:clamp(64px,8vw,120px) var(--m);display:grid;gap:32px}
+.turno{background:var(--celeste);color:var(--tinta);padding:clamp(64px,8vw,120px) var(--m);display:grid;gap:32px}
 .turno h2{overflow-wrap:anywhere}
 .turno .lado p{max-width:34ch;margin-top:16px}
 form{background:var(--papel);border-radius:14px;padding:clamp(22px,3vw,44px) clamp(18px,3vw,44px);display:grid;gap:24px;max-width:760px;width:100%}
@@ -110,8 +150,9 @@ input[type=text],input[type=date],textarea{width:100%;min-height:52px;padding:11
 
 .ops span{border-radius:10px}
 
-.local{padding:clamp(64px,8vw,120px) var(--m);display:grid;gap:22px;justify-items:start}
+.local{background:var(--naranja);color:var(--tinta);padding:clamp(64px,8vw,120px) var(--m);display:grid;gap:22px;justify-items:start}
 .local h2{font-size:clamp(44px,6vw,96px);max-width:14ch}
+.local .btn{background:var(--tinta);color:#fff}
 .tel{font-size:19px;display:grid;gap:4px}
 .tel a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #barra{position:fixed;z-index:15;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 8px 30px #0009;transform:translateY(170%);visibility:hidden;transition:transform .35s var(--sale),visibility 0s .35s}
@@ -126,69 +167,63 @@ h1{font-size:min(8.6vw,17svh)}
 .fijo::after{background:linear-gradient(90deg,var(--noche) 42%,#0e252900 68%)}
 .cine::after,.fijo::after{left:-2px}.txt p{margin:28px 0 26px}.paso p{margin-top:34px}.paso .btn{margin-top:34px}.fijo h2{top:15svh}.pasos{bottom:14svh}.paso h3{font-size:min(13.4vw,27svh)}.paso:last-child h3{font-size:min(8.4vw,18svh);max-width:8ch}.paso p{font-size:22px}
 .avance{right:auto;width:36vw;bottom:7svh}
-.familia .txt h2{font-size:min(8.4vw,18svh)}
-.vitrina{grid-template-columns:repeat(4,1fr);grid-auto-rows:min(36vw,560px);gap:14px}.pieza h3{font-size:clamp(26px,2.4vw,38px)}.pieza .p{padding:22px}
 .turno{grid-template-columns:1fr 1.15fr;gap:5vw}.turno .lado{position:sticky;top:110px;align-self:start}.turno h2{font-size:clamp(50px,6.6vw,110px)}
 #barra{left:auto;right:28px;bottom:28px}}
+@media(min-width:760px){.ficha{grid-template-columns:200px 1fr}}
+@media(min-width:900px) and (min-aspect-ratio:1/1){.bl p{font-size:22px}
+#petmovil{grid-template-columns:1fr 1.1fr;column-gap:5vw;align-items:center;min-height:100svh}#petmovil .dos{grid-column:2;grid-row:1/4;height:78svh}#petmovil h2{font-size:min(8.6vw,19svh);align-self:end}#petmovil .btn{justify-self:start;align-self:start}
+#carnet{grid-template-columns:1fr 1.1fr;column-gap:5vw;align-items:center}#carnet .libreta{grid-column:2;grid-row:1/4;justify-self:center}#carnet h2{font-size:min(7.6vw,17svh);align-self:end}#carnet .btn{justify-self:start;align-self:start}
+#consulta{grid-template-columns:1fr 1fr;column-gap:5vw}#consulta .arco{grid-column:2;grid-row:1/3;height:78svh;margin-left:auto;width:min(42vw,620px)}#consulta h2{font-size:min(8.4vw,19svh);align-self:end}#consulta .fila{align-self:start;padding-bottom:60px}
+#lab{grid-template-columns:1.1fr 1fr;column-gap:4vw}#lab .lente{grid-row:1/3;grid-column:1;justify-self:start;width:min(46vw,84svh);margin:0 0 0 calc(var(--m)*-1.6)}#lab h2{font-size:min(6.6vw,17svh);align-self:end}#lab .fila{align-self:start}
+#vac{grid-template-columns:42% 1fr}#vac .d{padding:60px 7vw}#vac h3{font-size:min(7vw,15svh)}
+#viaje{align-content:center}#viaje .cine{left:36%}#viaje .cine::after{background:linear-gradient(90deg,var(--noche),#0e252900 46%)}#viaje{background:var(--noche)}#viaje h2{font-size:min(8vw,18svh)}
+.cinta img{width:340px;height:440px}}
 @media(max-height:480px){#spa .fijo h2{display:none}.paso h3{font-size:64px}.paso p{font-size:16px;min-height:0;margin-top:6px}.txt{padding-top:70px;padding-bottom:16px}.txt p{font-size:16px;margin:8px 0}.txt .btn{min-height:46px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.limpio{background:none;padding:0;display:block;border-radius:0}.limpio .btn{background:var(--miel);color:var(--tinta)}.limpio .btn:hover{background:#ffd48c}.oc{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
-<header id="top"><a href="#inicio" aria-label="La Petdiatría, ir al inicio"><img src="img/logo.webp" alt="" width="685" height="303"></a><a class="btn" href="#turno">Pedir turno</a></header>
+<header id="top"><a href="#inicio" aria-label="La Petdiatría, ir al inicio"><img src="img/logo.webp" alt="" width="685" height="303"></a><a class="btn" href="#carnet">Pedir turno</a></header>
 <main>
-<section class="escena" id="inicio">
-  <div class="cine"><video data-v="hero" poster="img/hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="txt"><h1><span><i>Cuidamos a</i></span><span><i>los eternos</i></span><span><i>niños de casa</i></span></h1><p>Veterinaria, laboratorio, spa y petshop en Santa Cruz.</p><a class="btn" href="#servicios">Elegir qué necesita</a><button class="pausa" type="button">Pausar los videos</button></div>
+<section class="escena" id="inicio"><div class="cine"><video data-v="hero" poster="img/hero.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <div class="txt"><h1><span><i>Cuidamos a</i></span><span><i>los eternos</i></span><span><i>niños de casa</i></span></h1><p>Veterinaria, laboratorio, spa y petshop en Santa Cruz.</p>
+  <form id="ini" class="limpio"><label for="n0">¿Cómo se llama tu mascota?</label><div class="nom"><input type="text" id="n0" maxlength="30" autocomplete="off"><button class="btn" type="submit">Su carnet</button></div></form><button class="pausa" type="button">Pausar los videos</button></div>
 </section>
 <section id="spa" aria-label="Un día de spa, paso a paso"><div class="fijo">
-    <div class="capa on"><video data-v="c1" poster="img/c1.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c2" poster="img/c2.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c3" poster="img/c3.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c4" poster="img/c4.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c5" poster="img/c5.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c6" poster="img/c6.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <div class="capa"><video data-v="c7" poster="img/c7.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-    <h2>Un día de spa en La Petdiatría</h2>
+<div class="capa on"><video data-v="c1" poster="img/c1.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="capa"><video data-v="c3" poster="img/c3.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="capa"><video data-v="c4" poster="img/c4.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="capa"><video data-v="c5" poster="img/c5.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="capa"><video data-v="c7" poster="img/c7.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+    <h2>Un día de spa para <span data-n="tu mascota">tu mascota</span></h2>
     <div class="pasos">
       <div class="paso on"><h3>Llega en brazos</h3><p>Lo recibimos en el 3er anillo interno, con cita previa.</p></div>
-      <div class="paso"><h3>Cepillo</h3><p>Sale el pelo suelto y se van los nudos. También hacemos deslanado.</p></div>
       <div class="paso"><h3>Al agua</h3><p>Baño aromático, o medicado si su piel lo necesita.</p></div>
       <div class="paso"><h3>Espuma</h3><p>Hidratación y recuperación de manto.</p></div>
-      <div class="paso"><h3>Toalla</h3><p>Un rato así, bien envuelto.</p></div>
-      <div class="paso"><h3>Secado</h3><p>Después van las uñas y el corte higiénico.</p></div>
+      <div class="paso"><h3>Toalla</h3><p>Después vienen el secado, las uñas y el corte higiénico.</p></div>
       <div class="paso"><h3>Listo para volver a casa</h3><button class="btn" type="button" data-s="bano" data-ir>Reservar su baño</button></div>
-    </div>
-    <div class="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div><div class="avance" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
-<section class="escena alrev" id="petmovil">
-  <div class="cine"><video data-v="movil" poster="img/movil.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="txt"><h2>¿No podés venir? Vamos nosotros</h2><p>La PetMóvil llega hasta tu puerta con la bañera adentro: baño, peluquería, vacunas y desparasitación. Sin salir de casa, sin estrés.</p><button class="btn" type="button" data-donde="casa" data-ir>Pedir La PetMóvil</button></div>
-</section>
-<section class="serv" id="servicios"><h2>¿Qué necesita hoy?</h2><p>Agregá lo que haga falta y pedí todo en un solo turno.</p>
-  <div class="vitrina">
-    <article class="pieza g"><video data-v="corte" poster="img/corte.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Baño y peluquería</h3><p>En el local o en La PetMóvil.</p><button class="add" type="button" data-s="bano" aria-pressed="false" aria-label="Agregar Baño y peluquería al turno">Agregar</button></div></article>
-    <article class="pieza "><video data-v="consulta" poster="img/consulta.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Consulta médica</h3><p>Con cita previa.</p><button class="add" type="button" data-s="consulta" aria-pressed="false" aria-label="Agregar Consulta médica al turno">Agregar</button></div></article>
-    <article class="pieza "><video data-v="vacuna" poster="img/vacuna.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Vacunas</h3><p>Según su calendario.</p><button class="add" type="button" data-s="vacunas" aria-pressed="false" aria-label="Agregar Vacunas al turno">Agregar</button></div></article>
-    <article class="pieza g"><video data-v="lab" poster="img/lab.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Laboratorio y análisis</h3><p>La muestra se mira en la misma veterinaria.</p><button class="add" type="button" data-s="lab" aria-pressed="false" aria-label="Agregar Laboratorio y análisis al turno">Agregar</button></div></article>
-    <article class="pieza "><video data-v="viaje" poster="img/viaje.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Certificado de viaje</h3><p>Viajes nacionales e internacionales.</p><button class="add" type="button" data-s="viaje" aria-pressed="false" aria-label="Agregar Certificado de viaje al turno">Agregar</button></div></article>
-    <article class="pieza "><video data-v="c1" poster="img/c1.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="p"><h3>Desparasi&shy;tación</h3><p>En el local o en tu casa.</p><button class="add" type="button" data-s="despa" aria-pressed="false" aria-label="Agregar Desparasitación al turno">Agregar</button></div></article>
-  </div>
-  <p class="tambien">También hay farmacia veterinaria y petshop en el local.</p>
-</section>
-<section class="escena familia"><div class="cine"><video data-v="viaje" poster="img/viaje.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="txt"><h2>No son mascotas <b>Son familia</b></h2></div></section>
+<section class="bl" id="petmovil"><span class="espuma" aria-hidden="true"></span><h2>¿No podés venir? Vamos nosotros</h2>
+  <div class="dos"><div><video data-v="movil" poster="img/movil.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div><img src="img/banera.webp" alt="Un bulldog en la bañera de La PetMóvil" loading="lazy"></div></div>
+  <p>La PetMóvil llega con la bañera adentro: baño, peluquería, vacunas y desparasitación en tu puerta.</p><button class="btn" type="button" data-donde="casa" data-ir>Que vengan a casa</button></section>
+<section class="bl" id="carnet"><h2 id="ct">El carnet de <span data-n="tu mascota">tu mascota</span></h2><p>Poné su nombre y sellá lo que necesita hoy.</p>
+  <div class="libreta"><div class="cab"><span>Carnet</span><img src="img/logo.webp" alt=""></div>
+   <div class="ficha"><div class="foto" id="foto" aria-hidden="true"></div><div class="cam"><div><label class="t" for="mascota">Se llama</label><input form="f" type="text" id="mascota" name="mascota" maxlength="30" autocomplete="off" aria-describedby="e-mascota"><p class="err" id="e-mascota" role="alert"></p></div>
+   <fieldset><legend class="oc">Es</legend><div class="ops"><label><input form="f" type="radio" name="tipo" value="perro chico" checked><span>Chico</span></label><label><input form="f" type="radio" name="tipo" value="perro mediano"><span>Mediano</span></label><label><input form="f" type="radio" name="tipo" value="perro grande"><span>Grande</span></label><label><input form="f" type="radio" name="tipo" value="gato"><span>Gato</span></label></div></fieldset></div></div>
+   <fieldset class="sellos" id="cs" aria-describedby="e-s"><legend>Tocá para sellar</legend></fieldset><p class="err" id="e-s" role="alert"></p></div>
+  <a class="btn" href="#turno">Elegir día y lugar</a></section>
+<section class="bl" id="consulta"><h2>Consulta médica</h2><div class="fila"><p>Con cita previa, en el 3er anillo interno.</p><button class="add" type="button" data-s="consulta">Sellar</button></div><div class="arco"><video data-v="consulta" poster="img/consulta.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="bl" id="lab"><div class="lente"><video data-v="lab" poster="img/lab.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h2>El laboratorio está acá</h2><div class="fila"><p>La muestra se mira en la misma veterinaria.</p><button class="add" type="button" data-s="lab">Sellar</button></div></section>
+<section class="bl" id="vac"><div class="v"><video data-v="vacuna" poster="img/vacuna.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="d"><div><h3>Vacunas</h3><p>Según su calendario.</p><button class="add" type="button" data-s="vacunas">Sellar</button></div><div><h3>Desparasi&shy;tación</h3><p>En el local o en tu casa.</p><button class="add" type="button" data-s="despa">Sellar</button></div></div></section>
+<section id="viaje"><div class="cine"><video data-v="viaje" poster="img/viaje.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div><h2><span data-n="Tu mascota">Tu mascota</span> también viaja</h2><div class="fila"><p>Certificado para viajes nacionales e internacionales.</p><button class="add" type="button" data-s="viaje">Sellar</button></div></section>
+<section id="familia"><h2>No son mascotas <b>Son familia</b></h2><div class="cinta"><img src="img/f-dorado.webp" alt="Perro dorado con cuello verde" loading="lazy" width="300" height="390"><img src="img/f-girasol.webp" alt="Pomerania blanco con un girasol" loading="lazy" width="300" height="390"><img src="img/f-malamute.webp" alt="Malamute con moño verde" loading="lazy" width="300" height="390"><img src="img/f-pared.webp" alt="Pomerania en el local" loading="lazy" width="300" height="390"><img src="img/f-dorado.webp" alt="" loading="lazy" width="300" height="390"><img src="img/f-girasol.webp" alt="" loading="lazy" width="300" height="390"><img src="img/f-malamute.webp" alt="" loading="lazy" width="300" height="390"><img src="img/f-pared.webp" alt="" loading="lazy" width="300" height="390"></div></section>
 <section class="turno" id="turno">
-  <div class="lado"><h2 id="tt">Turno para tu mascota</h2><p>Llená esto y se abre WhatsApp con el pedido escrito. Ahí te confirman la hora y el precio.</p></div>
+  <div class="lado"><h2 id="tt">Turno para tu mascota</h2><p id="res"></p></div>
   <form id="f" novalidate aria-labelledby="tt">
-    <div><label class="t" for="mascota">¿Cómo se llama?</label><input type="text" id="mascota" name="mascota" maxlength="30" autocomplete="off" aria-describedby="e-mascota"><p class="err" id="e-mascota" role="alert"></p></div>
-    <fieldset><legend>Es</legend><div class="ops"><label><input type="radio" name="tipo" value="perro chico" checked><span>Perro chico</span></label><label><input type="radio" name="tipo" value="perro mediano"><span>Perro mediano</span></label><label><input type="radio" name="tipo" value="perro grande"><span>Perro grande</span></label><label><input type="radio" name="tipo" value="gato"><span>Gato</span></label></div></fieldset>
-    <fieldset id="cs" aria-describedby="e-s"><legend>¿Qué necesita? Podés marcar varios</legend><div class="ops" id="ss"></div><p class="err" id="e-s" role="alert"></p></fieldset>
     <fieldset><legend>¿Dónde?</legend><div class="ops"><label><input type="radio" name="donde" value="local" checked><span>En la veterinaria</span></label><label><input type="radio" name="donde" value="casa" aria-describedby="ay"><span>PetMóvil en mi casa</span></label></div><p class="ayuda" id="ay" role="status"></p></fieldset>
     <div id="cd" hidden><label class="t" for="dir">Tu dirección</label><input type="text" id="dir" name="dir" maxlength="160" autocomplete="street-address" aria-describedby="e-dir"><p class="err" id="e-dir" role="alert"></p></div>
     <div><label class="t" for="dia">¿Qué día te queda bien? (opcional)</label><input type="date" id="dia" name="dia"></div>
     <fieldset><legend>¿En qué momento?</legend><div class="ops"><label><input type="radio" name="hora" value="a cualquier hora" checked><span>Me da igual</span></label><label><input type="radio" name="hora" value="por la mañana"><span>Mañana</span></label><label><input type="radio" name="hora" value="por la tarde"><span>Tarde</span></label></div></fieldset>
     <div><label class="t" for="nombre">Tu nombre</label><input type="text" id="nombre" name="nombre" maxlength="60" autocomplete="name" aria-describedby="e-nombre"><p class="err" id="e-nombre" role="alert"></p></div>
-    <div><label class="t" for="nota">Algo que deban saber (opcional)</label><textarea id="nota" name="nota" rows="2" maxlength="300"></textarea></div>
     <button class="btn" type="submit">Mandar por WhatsApp</button>
   </form>
 </section>
@@ -200,9 +235,9 @@ h1{font-size:min(8.6vw,17svh)}
 <button class="btn" id="barra" type="button" data-ir></button>
 <noscript><p style="padding:24px">Para pedir turno escribinos por WhatsApp al 69019795.</p></noscript>
 <script>
-const V={hero:'img/hero.mp4',c1:'img/c1.mp4',c2:'img/c2.mp4',c3:'img/c3.mp4',c4:'img/c4.mp4',c5:'img/c5.mp4',c6:'img/c6.mp4',c7:'img/c7.mp4',movil:'img/movil.mp4',lab:'img/lab.mp4',consulta:'img/consulta.mp4',vacuna:'img/vacuna.mp4',viaje:'img/viaje.mp4',corte:'img/corte.mp4'};
+const V={hero:'img/hero.mp4',c1:'img/c1.mp4',c3:'img/c3.mp4',c4:'img/c4.mp4',c5:'img/c5.mp4',c7:'img/c7.mp4',movil:'img/movil.mp4',lab:'img/lab.mp4',consulta:'img/consulta.mp4',vacuna:'img/vacuna.mp4',viaje:'img/viaje.mp4'};
 // casa: lo que ofrece La PetMóvil. wa: numero que atiende cada cosa segun sus publicaciones
-const S={bano:{n:'Baño y peluquería',casa:1},vacunas:{n:'Vacunas',casa:1},despa:{n:'Desparasitación',casa:1},consulta:{n:'Consulta médica'},lab:{n:'Laboratorio'},viaje:{n:'Certificado de viaje'}};
+const S={bano:{n:'Baño y peluquería',c:'Baño y pelu',casa:1},vacunas:{n:'Vacunas',casa:1},despa:{n:'Desparasitación',c:'Despara&shy;sitación',casa:1},consulta:{n:'Consulta médica'},lab:{n:'Laboratorio'},viaje:{n:'Certificado de viaje',c:'Viaje'}};
 const SPA='59169019795',CLI='59175388778';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -220,33 +255,38 @@ if(c!=cap){cap=c;capas.forEach((x,i)=>x.classList.toggle('on',i==c));pasos.forEa
 addEventListener('scroll',()=>{pide=pide||requestAnimationFrame(paso)},{passive:true});addEventListener('resize',paso);
 
 const barra=$('#barra');let enTurno=false;
-const tiles=()=>{const s=sel();$$('.add').forEach(b=>{const si=s.includes(b.dataset.s);b.setAttribute('aria-pressed',si);b.textContent=si?'Agregado':'Agregar'});barra.textContent=s.length==1?'Pedir turno con 1 servicio':`Pedir turno con ${s.length} servicios`;barra.classList.toggle('si',s.length>0&&!enTurno&&!vis2)};
+const tiles=()=>{const s=sel();$$('.add').forEach(b=>{const si=s.includes(b.dataset.s);b.setAttribute('aria-pressed',si);b.textContent=si?'Sellado':'Sellar'});barra.textContent=`Pedir turno: ${s.length} ${s.length==1?'sello':'sellos'}`;barra.classList.toggle('si',s.length>0&&!enTurno&&!vis2)};
 let vis2=true;
 // turno
 const f=$('#f');
-$('#ss').innerHTML=Object.entries(S).map(([k,s])=>`<label><input type="checkbox" name="s" value="${k}"><span>${s.n}</span></label>`).join('');
+const HUELLA='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="13" cy="28" rx="7" ry="9"/><ellipse cx="26" cy="14" rx="7" ry="10"/><ellipse cx="41" cy="14" rx="7" ry="10"/><ellipse cx="53" cy="28" rx="7" ry="9"/><path d="M33 29c10 0 19 13 19 21 0 6-5 8-9 8s-6-2-10-2-6 2-10 2-9-2-9-8c0-8 9-21 19-21Z"/></svg>';
+const KS=['#f0803f','#9ad6df','#f7b944','#cdb0ee','#9fd3a0','#ff9d8a'];
+$('#cs').insertAdjacentHTML('beforeend',Object.entries(S).map(([k,s],i)=>`<label style="--k:${KS[i]}"><input form="f" type="checkbox" name="s" value="${k}" aria-label="${s.n}">${HUELLA}<span>${s.c||s.n}</span></label>`).join(''));
+// ponytail: no hay foto de gato del negocio; va la huella hasta que manden una
+const FT={'perro chico':'<img src="img/f-girasol.webp" alt="">','perro mediano':'<img src="img/hero.webp" alt="" style="object-position:58% 26%">','perro grande':'<img src="img/f-dorado.webp" alt="">',gato:HUELLA};let ft='';
 const hoy=new Date();f.dia.min=new Date(hoy-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const sel=()=>[...f.s].filter(c=>c.checked).map(c=>c.value);
 const falta=(id,c,t)=>{$('#e-'+id).textContent=t;t?c.setAttribute('aria-invalid','true'):c.removeAttribute('aria-invalid');return t?c:null};
-const T=['mascota','dir','dia','nombre','nota'],R=['tipo','donde','hora'];
+const T=['mascota','dir','dia','nombre'],R=['tipo','donde','hora'];
 const pinta=()=>{tiles();const casa=[...f.donde].find(r=>r.value=='casa'),no=sel().filter(k=>!S[k].casa);casa.disabled=no.length>0;
 if(no.length&&casa.checked)[...f.donde][0].checked=true;
 $('#ay').textContent=no.length?`${no.map(k=>S[k].n).join(' y ')}: se hace en la veterinaria.`:'';
-$('#cd').hidden=f.donde.value!='casa';$('#tt').textContent=`Turno para ${f.mascota.value.trim()||'tu mascota'}`;
+$('#cd').hidden=f.donde.value!='casa';const nm=f.mascota.value.trim();$('#tt').textContent=`Turno para ${nm||'tu mascota'}`;$$('[data-n]').forEach(e=>e.textContent=nm||e.dataset.n);if($('#n0')!=document.activeElement)$('#n0').value=nm;if(ft!=f.tipo.value){ft=f.tipo.value;$('#foto').innerHTML=FT[ft]}$('#res').textContent=(sel().length?`Necesita: ${sel().map(k=>S[k].n).join(', ')}. `:'')+'Se abre WhatsApp con todo escrito y ahí te confirman la hora y el precio.';
 if(f.mascota.value.trim())falta('mascota',f.mascota,'');if(f.nombre.value.trim())falta('nombre',f.nombre,'');if(sel().length)falta('s',$('#cs'),'');if(f.dir.value.trim()||f.donde.value!='casa')falta('dir',f.dir,'');
-const d={s:sel()};[...T,...R].forEach(k=>d[k]=f[k].value);try{sessionStorage.petdiatria2=JSON.stringify(d)}catch{}};
-try{const d=JSON.parse(sessionStorage.petdiatria2);[...T,...R].forEach(k=>f[k].value=d[k]);[...f.s].forEach(c=>c.checked=d.s.includes(c.value));if(f.dia.value<f.dia.min)f.dia.value=''}catch{}
-f.oninput=pinta;pinta();
+const d={s:sel()};[...T,...R].forEach(k=>d[k]=f[k].value);try{sessionStorage.petdiatria3=JSON.stringify(d)}catch{}};
+try{const d=JSON.parse(sessionStorage.petdiatria3);[...T,...R].forEach(k=>f[k].value=d[k]);[...f.s].forEach(c=>c.checked=d.s.includes(c.value));if(f.dia.value<f.dia.min)f.dia.value=''}catch{}
+document.addEventListener('input',e=>{if(e.target.id=='n0')f.mascota.value=e.target.value;pinta()});pinta();
+$('#ini').onsubmit=e=>{e.preventDefault();$('#carnet').scrollIntoView()};
 function mensaje(){const v=k=>f[k].value.trim(),dia=v('dia')?new Date(v('dia')+'T12:00').toLocaleDateString('es-BO',{weekday:'long',day:'numeric',month:'long'}):'';
-return ['Hola La Petdiatría, quiero pedir un turno.','',`Para: ${v('mascota')} (${v('tipo')})`,`Necesita: ${sel().map(k=>S[k].n).join(', ')}`,v('donde')=='casa'?`Con La PetMóvil, en: ${v('dir')}`:'En la veterinaria',`Cuándo: ${dia?dia+', ':''}${v('hora')}`,...(v('nota')?[`Nota: ${v('nota')}`]:[]),`Mi nombre: ${v('nombre')}`,'','¿Me confirman la hora y el precio?'].join('\n')}
+return ['Hola La Petdiatría, quiero pedir un turno.','',`Para: ${v('mascota')} (${v('tipo')})`,`Necesita: ${sel().map(k=>S[k].n).join(', ')}`,v('donde')=='casa'?`Con La PetMóvil, en: ${v('dir')}`:'En la veterinaria',`Cuándo: ${dia?dia+', ':''}${v('hora')}`,`Mi nombre: ${v('nombre')}`,'','¿Me confirman la hora y el precio?'].join('\n')}
 // cualquier cosa medica va al numero de consultas; lo demas al de spa y PetMovil
 const numero=()=>sel().some(k=>!S[k].casa)?CLI:SPA;
-f.onsubmit=e=>{e.preventDefault();const m=[!f.mascota.value.trim()&&falta('mascota',f.mascota,'Escribí el nombre de tu mascota.'),!sel().length&&falta('s',$('#cs'),'Marcá al menos una opción.')&&f.s[0],f.donde.value=='casa'&&!f.dir.value.trim()&&falta('dir',f.dir,'Escribí la dirección para La PetMóvil.'),!f.nombre.value.trim()&&falta('nombre',f.nombre,'Escribí tu nombre.')].find(Boolean);if(m){m.focus();return}window.open(`https://wa.me/${numero()}?text=${encodeURIComponent(mensaje())}`,'_blank','noopener')};
+f.onsubmit=e=>{e.preventDefault();const m=[!f.mascota.value.trim()&&falta('mascota',f.mascota,'Escribí el nombre de tu mascota.'),!sel().length&&falta('s',$('#cs'),'Sellá al menos una opción.')&&f.s[0],f.donde.value=='casa'&&!f.dir.value.trim()&&falta('dir',f.dir,'Escribí la dirección para La PetMóvil.'),!f.nombre.value.trim()&&falta('nombre',f.nombre,'Escribí tu nombre.')].find(Boolean);if(m){m.focus();return}window.open(`https://wa.me/${numero()}?text=${encodeURIComponent(mensaje())}`,'_blank','noopener')};
 // agregar servicios desde cualquier parte
 $$('.add').forEach(b=>b.onclick=()=>{const c=[...f.s].find(c=>c.value==b.dataset.s);c.checked=!c.checked;pinta()});
-$$('[data-ir]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s)[...f.s].find(c=>c.value==b.dataset.s).checked=true;if(b.dataset.donde){[...f.s].forEach(c=>{if(!S[c.value].casa)c.checked=false});f.donde.value='casa'}pinta();$('#turno').scrollIntoView()}));
+$$('[data-ir]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s)[...f.s].find(c=>c.value==b.dataset.s).checked=true;if(b.dataset.donde){[...f.s].forEach(c=>{if(!S[c.value].casa)c.checked=false});f.donde.value='casa'}pinta();$(f.mascota.value.trim()&&sel().length?'#turno':'#carnet').scrollIntoView()}));
 // la barra se ve solo entre los servicios y el formulario
-new IntersectionObserver(e=>{vis2=!e[0].isIntersecting;tiles()},{rootMargin:'-30% 0px -25% 0px'}).observe($('#servicios'));
+new IntersectionObserver(e=>{vis2=e[0].boundingClientRect.top>innerHeight*.5;tiles()},{threshold:[0,.2,.5,.9]}).observe($('#consulta'));
 new IntersectionObserver(e=>{enTurno=e[0].isIntersecting;tiles()}).observe($('#turno'));
 paso();
 </script>
